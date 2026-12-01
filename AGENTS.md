@@ -9,7 +9,7 @@ src/main.rs        Assuan loop, hand-off to the fallback, killing the fallback w
 src/prompt.rs      which prompts may be answered (`Prompt::card_serial`), Assuan escaping
 src/store.rs       credential lookup per platform (Keychain through /usr/bin/security, CredReadW)
 tests/hand_off.rs  replay to a fake fallback (unix)
-package.nix        buildRustPackage, used native and with pkgsCross.mingwW64
+package.nix        buildRustPackage, used native and with pkgsCross.mingw-msvcrt-x86_64
 flake.nix          packages, checks, overlays.default
 .github/           build on push, Windows release on tags
 ```

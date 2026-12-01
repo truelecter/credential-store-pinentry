@@ -2,7 +2,7 @@
   description = "pinentry that answers the OpenPGP card PIN from the macOS Keychain or Windows Credential Manager";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
@@ -28,7 +28,7 @@
             default = mkPinentry pkgs;
           }
           // lib.optionalAttrs (system == "x86_64-linux") {
-            windows = mkPinentry pkgs.pkgsCross.mingwW64;
+            windows = mkPinentry pkgs.pkgsCross.mingw-msvcrt-x86_64;
           };
 
         checks.tests = mkPinentry pkgs;
@@ -46,7 +46,7 @@
           credential-store-pinentry = mkPinentry final;
         }
         // lib.optionalAttrs prev.stdenv.hostPlatform.isx86_64 {
-          credential-store-pinentry-windows = mkPinentry final.pkgsCross.mingwW64;
+          credential-store-pinentry-windows = mkPinentry final.pkgsCross.mingw-msvcrt-x86_64;
         };
     });
 }
